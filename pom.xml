@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.digital.proj2</groupId>
+    <artifactId>WebApp</artifactId>
+    <version>1.0</version>
+    <packaging>war</packaging>
+
+    <name>WebApp Maven Webapp</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- ✅ Java 21 compatible WAR plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.3.2</version>
+            </plugin>
+
+            <!-- ✅ Java 21 compiler settings -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+    <distributionManagement>
+        <repository>
+            <id>releaserepo</id>
+            <name>releaserepo</name>
+            <url>http://16.112.70.254:8081/repository/releaserepo/</url>
+        </repository>
+
+        <snapshotRepository>
+            <id>snapshotrepo</id>
+            <name>snapshotrepo</name>
+            <url>http://16.112.70.254:8081/repository/snapshotrepo/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+</project>
